@@ -13,6 +13,7 @@
 | `contrast` | Change one colour a lot, not both a little |
 | `not-seekable` | Something keeps state, or uses a timer, `Math.random()` or a CSS animation |
 | `frozen` | Add a slow drift, or shorten the scene. A final hold of 2 s is fine |
+| `slideshow` | Each scene arrives and then waits. Start the move before the cut and end it after, count or type during the hold, or let the camera travel. A slow zoom on everything is only a slower slideshow |
 | `even-pacing` | Halve one scene and give its time to the best one |
 | `loudness`, `stale-render` | Run `--timeline`, `sound.mjs` and `render.mjs` again, in that order |
 

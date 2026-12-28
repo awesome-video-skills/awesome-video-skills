@@ -170,6 +170,9 @@ const cuts = info.scenes.map(s => s.dur), mean = cuts.reduce((x, y) => x + y, 0)
 if (cuts.length > 3 && Math.sqrt(cuts.reduce((x, y) => x + (y - mean) ** 2, 0) / cuts.length) / mean < .12) say('WARN', 'even-pacing', null, `all scenes last about ${mean.toFixed(1)}s; vary them so that the edit has a rhythm`);
 if (!(await texts(Math.min(.8, info.duration / 2))).length && info.scenes.length > 1) say('WARN', 'slow-hook', .8, 'there is no readable text at 0.8s; make sure that the opening picture earns attention alone');
 
+// Where captions sit, in parts of the height: their movement is not the scene's.
+const capRows = await page.evaluate(async () => { const l = window.__video.lines[0], c = document.querySelector('#stage .captions'); if (!l || !c) return null; await window.__video.seek((l.start + l.end) / 2); const r = c.getBoundingClientRect(); return r.height ? [r.top / innerHeight - .02, r.bottom / innerHeight + .02] : null; });
+
 await page.setViewportSize({ width: 1500, height: 900 });
 await page.setContent(`<style>body{margin:0;background:#111;color:#eee;font:15px ui-monospace,monospace;padding:18px;display:grid;grid-template-columns:repeat(${tall ? 6 : 3},1fr);gap:16px 12px}img{width:100%;display:block}p{margin:5px 0 0}</style>` + shots.map(s => `<div><img src="data:image/jpeg;base64,${s.img.toString('base64')}"><p>${s.scene}  ${ts(s.t)}</p></div>`).join(''));
 await page.waitForFunction(() => Array.from(document.images).every(i => i.complete)); await page.screenshot({ path: join(build, 'sheet.png'), fullPage: true });
@@ -188,6 +191,12 @@ if (existsSync(file)) {
   const e = run('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-vf', 'freezedetect=n=0.0004:d=1.6,blackdetect=d=0.25:pix_th=0.04', '-an', '-f', 'null', '-']).stderr;
   for (const m of e.matchAll(/freeze_start: ([\d.]+)[\s\S]*?freeze_duration: ([\d.]+)/g)) say(+m[2] > 3 ? 'FAIL' : 'WARN', 'frozen', +m[1], `nothing moves for ${(+m[2]).toFixed(1)}s`);
   for (const m of e.matchAll(/black_start:([\d.]+).*?black_duration:([\d.]+)/g)) if (+m[1] + +m[2] < media.duration - .1) say('WARN', 'black', +m[1], `${(+m[2]).toFixed(1)}s of black`);
+  // The commonest fault in videos made from code: each scene arrives, then waits for the next one, like slides.
+  // Frames half a second apart are compared, so a slow move counts.
+  const gw = 160, gh = Math.round(80 * v.height / v.width) * 2, F = 10, g = run('ffmpeg', ['-v', 'error', '-i', file, '-vf', `fps=${F},scale=${gw}:${gh}:flags=area,format=gray`, '-an', '-f', 'rawvideo', '-'], { encoding: 'buffer' }).stdout;
+  const moves = i => { let n = 0, all = 0; for (let y = 0; y < gh; y++) { if (capRows && y / gh > capRows[0] && y / gh < capRows[1]) continue; for (let x = 0; x < gw; x++) { const k = i * gw * gh + y * gw + x; all++; if (Math.abs(g[k] - g[k - 5 * gw * gh]) > 6) n++; } } return n > all * .004; };
+  const long = info.scenes.filter(s => s.dur >= 2.2 && s.end * F * gw * gh <= g.length + F * gw * gh * .2), still = long.filter(s => { let n = 0, all = 0; for (let i = Math.ceil((s.start + Math.max(1, s.dur * .35)) * F); i < Math.min((s.end - .4) * F, g.length / gw / gh | 0); i++) { all++; if (moves(i)) n++; } return all > 3 && n / all < .25; });
+  if (long.length > 2 && still.length >= long.length / 2) say('WARN', 'slideshow', still[0].start, `${still.length} of ${long.length} longer scenes stop once they have arrived: ${still.slice(0, 5).map(s => '#' + s.name).join(', ')}. Let something happen in the middle of each`);
   if (!au) say('WARN', 'no-audio', null, 'the file has no sound');
   else {
     const l = run('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-vn', '-af', 'silencedetect=n=-50dB:d=1.2,ebur128=peak=true', '-f', 'null', '-']).stderr, sum = l.split('Summary:').pop();
