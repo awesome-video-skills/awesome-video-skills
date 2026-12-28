@@ -1,6 +1,6 @@
 # Launch films: product, app, tool or service
 
-Contents: what makes them work, the beat sheet, interface as actor, camera, photographs, type, joins, mistakes.
+Contents: what makes them work, the beat sheet, the real product, interface as actor, camera, photographs, type, joins, mistakes.
 
 Read this for "launch video", "promo", "product demo", "SaaS video", "like Apple / Notion / Stripe", or any film whose job is to make a product look desirable. The source of a full example is `examples/launch` in the repository.
 
@@ -24,6 +24,21 @@ Read this for "launch video", "promo", "product demo", "SaaS video", "like Apple
 | 27 to 32 | How to get it, then the name | The command, a click on Copy, the logo |
 
 Change the world (place, time of day, colour) with each beat, and give the changes an order, such as one day from dawn to night. Then it feels like one film and not five templates.
+
+## Start from the real product
+
+If you can open the product, capture it before you plan. A film about a real screen is specific without trying.
+
+```bash
+node $SKILL/scripts/capture.mjs DIR --url http://localhost:3000 --name app --pick ".composer, .result" --hide ".cookie-banner"
+```
+
+`img/app.png` is the first screen at twice its size, `img/app-1.png` and on are the elements you picked, and `app.json` holds the colours by area, the typefaces, and the headings and buttons word for word. Add `--phone` or `--dark` for those versions.
+
+- **Look at the pictures first.** Then take colours for `:root` from `app.json`, and wording from the page instead of inventing it.
+- Use a capture for a wide view, a tilt, or a slow push. Rebuild in HTML only the part that has to *work*: the box that is typed in, the button that is pressed. Match it to the capture.
+- It opens the page signed out. For anything behind a login, ask the user for screenshots from a demo account.
+- A captured page is about the product. The look of the film is still your decision.
 
 ## Interface as actor
 
