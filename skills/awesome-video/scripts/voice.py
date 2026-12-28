@@ -99,7 +99,7 @@ def main():
     data = json.dumps(result, ensure_ascii=False, indent=1)
     (root / "build" / "voice.json").write_text(data, "utf8")
     (root / "build" / "voice.js").write_text(
-        "window.VOICE = " + data + ";\nVOICE.at = id => VOICE.find(l => l.id === id);\n", "utf8")
+        "window.VOICE = " + data + ";\nVOICE.at = id => typeof id === 'number' ? VOICE.slice(id)[0] : VOICE.find(l => l.id === id);\n", "utf8")
     print(f"narration ends at {result[-1]['end']:.2f}s")
 
 
