@@ -1,6 +1,6 @@
 {
   "name": "awesome-video",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Video skill for Claude Code. Makes finished MP4 videos from code: launch films, explainers, shorts and edits of real footage, with voice, music and self-checking. Free and local.",
   "author": { "name": "Awesome Video Skills", "url": "https://github.com/awesome-video-skills" },
   "homepage": "https://awesome-video-skills.github.io/",

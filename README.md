@@ -34,7 +34,7 @@ npx skills add awesome-video-skills/awesome-video-skills -a codex
 npx skills add awesome-video-skills/awesome-video-skills -a cursor
 ```
 
-You need [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) and Chrome, Edge, Brave or Chromium. For narration, add [uv](https://docs.astral.sh/uv/). There is no account, no API key and no watermark.
+You need [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) and Chrome, Edge, Brave or Chromium. For narration and for cutting speech, add [uv](https://docs.astral.sh/uv/). There is no account, no API key and no watermark.
 
 It is built for Claude Code. It uses the open [Agent Skills](https://agentskills.io) format, and it also works in Codex and Cursor. If another agent gives you trouble, [tell us](https://github.com/awesome-video-skills/awesome-video-skills/issues).
 
@@ -49,6 +49,10 @@ This is one skill that you install, not a list of links. Guides: [install](https
 > Explain how QR codes survive damage, in a 40 second video with a voice.
 
 > Turn `sales.csv` into a vertical video about our best month.
+
+> Make a 25 second film about my site, example.com. Use the real screens.
+
+> Here is me talking for four minutes. Cut the pauses and mistakes, and make a vertical short with captions.
 
 > Cut `interview.mov` to the part from 0:40 to 1:25, make it vertical and warm it up a bit.
 
@@ -90,6 +94,8 @@ Claude can already make a good video by itself, and this is one run of each, not
 | **Motion design** | Shape morphs, motion paths, masks, springs, type that changes width, 3D, shutter motion blur |
 | **Launch films** | Working interface, a pointer that clicks, a camera that follows it, and type that stands behind a mountain |
 | **Camera** | Pushes, pans, and parallax over as many layers as you like |
+| **Your product** | Captures real screens, colours, type and wording from a site or a local app |
+| **Talking videos** | Transcribes on your computer, proposes which pauses, fillers and false starts to cut, then captions the result with measured word times |
 | **Editing** | Real footage with exact frames, speed ramps, reframing, J and L cuts |
 | **Colour** | Lift, gamma and gain, film grain, photographs recoloured from noon to night |
 | **Voice** | Natural narration that runs on your computer, with estimated word timings for captions |
@@ -104,7 +110,7 @@ Claude can already make a good video by itself, and this is one run of each, not
 
 **Sound comes from the picture.** Each landing on the timeline leaves a mark, and the soundtrack is built from those marks.
 
-**It checks its own work.** `check.mjs` opens the film and measures it: text that is too small, words that collide, colours that you cannot read, lines that leave before you finish them, frozen moments, and bad loudness. Then Claude looks at a contact sheet and fixes what the numbers cannot see.
+**It checks its own work.** `check.mjs` opens the film and measures it: text that is too small, words that collide, colours that you cannot read, lines that leave before you finish them, scenes that sit still like slides, and bad loudness. Then Claude looks at a contact sheet and fixes what the numbers cannot see.
 
 ```
 FAIL  0:01.0  overlap       #hook "frame 0030 of 1029" collides with #hook "this video."
@@ -145,7 +151,7 @@ node skills/awesome-video/scripts/render.mjs my-video --draft
 skills/awesome-video/
 ├── SKILL.md            the method, in under 100 lines
 ├── references/         launch, story, look, motion, engine, sound, formats, footage, review
-├── scripts/            new, voice, render, sound, photo, footage, check, preview
+├── scripts/            new, capture, voice, talk, render, sound, photo, footage, check, preview
 └── assets/             stage.js, four open fonts, the starting template
 examples/               full source of the films on this page
 ```
@@ -170,6 +176,7 @@ examples/               full source of the films on this page
 - Claude can measure the sound but cannot hear it. Listen once before you post.
 - The built-in music is simple. A licensed track will lift a serious launch, and the skill can mix it in.
 - It is tested on macOS and Linux. Windows should work but has not been tested yet; reports are welcome.
+- Cuts to a talking video are proposals. Claude can mistake a deliberate repeat for a mistake, so read the list of what it removed.
 - Voices are best in English. Other languages work, with less even quality.
 
 ## Other good tools
