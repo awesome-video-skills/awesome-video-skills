@@ -26,6 +26,9 @@ jobs:
           node $S/check.mjs /tmp/film --video build/draft.mp4
       - name: Test the size and colour checks
         run: node tests/numbers.mjs
+      - uses: astral-sh/setup-uv@v5
+      - name: Test the slideshow check, the capture tool and the cut of a talking clip
+        run: node tests/tools.mjs
       - name: Check an example film
         run: |
           (cd examples/one-dot && npm install --silent)
