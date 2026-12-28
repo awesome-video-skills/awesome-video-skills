@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Put real footage on the timeline: node footage.mjs [project] --in clip.mov --name city [--from s --to s] [--height 1080]
+// Put real footage on the timeline: node footage.mjs [project] --in clip.mov --name city [--from s --to s] [--height 1080] [--max 90]
 // Extracts exact frames to build/footage/<name>, lists the shots, and draws a labelled sheet to choose from.
 // In the page: <script src="build/footage.js"></script>, then s.footage('img.clip', 'city', {in: 2.4, speed: .5})
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -12,7 +12,7 @@ if (!/^[\w-]+$/.test(name || '')) die('--name must be letters, digits, _ or -.')
 const p = JSON.parse(run('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', src]).stdout), v = p.streams.find(s => s.codec_type === 'video');
 if (!v) die('That file has no picture.');
 const fps = Math.min(60, +(a.fps || v.avg_frame_rate.split('/').reduce((x, y) => x / y))), from = +(a.from || 0), to = +(a.to || p.format.duration);
-if (to - from > 90) die('Choose at most 90 seconds with --from and --to; frames take disk space.');
+if (to - from > +(a.max || 90)) die(`Choose at most ${+(a.max || 90)} seconds with --from and --to, or raise --max. A minute at 1080p takes about 0.5 GB of disk.`);
 if (/smpte2084|arib-std-b67/.test(v.color_transfer || '')) console.warn('warning: this is HDR footage; it will look washed out until it is tone-mapped to SDR.');
 const out = join(dir, 'build/footage', name); rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true });
 run('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(from), '-t', String(to - from), '-i', src, '-vf', `fps=${fps},scale=-2:${+(a.height || 1080)}:flags=lanczos`, '-q:v', '2', join(out, '%05d.jpg')]);
