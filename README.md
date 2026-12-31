@@ -2,11 +2,11 @@
 
 <a href="https://github.com/awesome-video-skills/awesome-video-skills/releases/download/v1.1.0/launch.mp4"><img src="media/launch.webp" width="100%" alt="The words Awesome Video rise behind a mountain at dawn. A request is typed into a box, the box opens into a timeline, and a coffee advert plays"></a>
 
-# Awesome Video Skills
+# Awesome Video Skills for Claude, Codex and other agents
 
 **Ask Claude for a video. Get a finished one.**
 
-Awesome Video is a free video skill for Claude Code. It teaches Claude to plan, draw, animate, voice, score and check a video, and gives you an MP4.<br>Claude wrote every move above in code, over public-domain photographs. No After Effects and no video model.<br>**[▶ Watch it with sound](https://youtu.be/DCE_Y5snzQM)** (32 seconds)
+Free, open-source video skills for Claude Code, Codex, Cursor and other coding agents, in one install. They teach your agent to plan, draw, animate, voice, edit and check a video, and you get an MP4.<br>Claude wrote every move above in code, over public-domain photographs. No After Effects and no video model.<br>**[▶ Watch it with sound](https://youtu.be/DCE_Y5snzQM)** (32 seconds)
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-0e1036)](LICENSE) [![Checks](https://github.com/awesome-video-skills/awesome-video-skills/actions/workflows/check.yml/badge.svg)](https://github.com/awesome-video-skills/awesome-video-skills/actions/workflows/check.yml) [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-2338e0)](https://agentskills.io)
 
@@ -14,7 +14,9 @@ Awesome Video is a free video skill for Claude Code. It teaches Claude to plan, 
 
 </div>
 
-## Install the video skill
+## Install the video skills
+
+**Claude Code**
 
 ```bash
 npx skills add awesome-video-skills/awesome-video-skills
@@ -27,18 +29,28 @@ Or, inside Claude Code:
 /plugin install awesome-video@awesome-video-skills
 ```
 
-For Codex or Cursor, name the agent. The skill goes into `.agents/skills/awesome-video` in your project:
+**Codex, Cursor and other agents**
 
 ```bash
 npx skills add awesome-video-skills/awesome-video-skills -a codex
-npx skills add awesome-video-skills/awesome-video-skills -a cursor
 ```
+
+Change the last word for your agent. The skill goes into `.agents/skills/awesome-video` in your project.
+
+| Agent | Use | Tested |
+|---|---|---|
+| Codex | `-a codex` | Works |
+| Cursor | `-a cursor` | Works |
+| Gemini CLI | `-a gemini-cli` | Install only |
+| GitHub Copilot | `-a github-copilot` | Install only |
+| OpenCode | `-a opencode` | Install only |
+| Windsurf | `-a windsurf` | Install only |
 
 You need [Node 20+](https://nodejs.org), [ffmpeg](https://ffmpeg.org) and Chrome, Edge, Brave or Chromium. For narration and for cutting speech, add [uv](https://docs.astral.sh/uv/). There is no account, no API key and no watermark.
 
-It is built for Claude Code. It uses the open [Agent Skills](https://agentskills.io) format, and it also works in Codex and Cursor. If another agent gives you trouble, [tell us](https://github.com/awesome-video-skills/awesome-video-skills/issues).
+It is built for Claude Code and uses the open [Agent Skills](https://agentskills.io) format, so any agent that reads `SKILL.md` and can run commands should be able to use it. If yours gives you trouble, [tell us](https://github.com/awesome-video-skills/awesome-video-skills/issues).
 
-This is one skill that you install, not a list of links. Guides: [install](https://awesome-video-skills.github.io/install/) · [how the launch film was made](https://awesome-video-skills.github.io/examples/launch-video/) · [turn a CSV into a video](https://awesome-video-skills.github.io/examples/csv-to-video/) · [same prompt, with and without the skill](https://awesome-video-skills.github.io/examples/sky-pinball/)
+This is one skill that you install, called `awesome-video`, not a list of links. It covers all the video skills [in the table below](#video-skills-your-agent-gets). Guides: [install](https://awesome-video-skills.github.io/install/) · [video skills for Codex and other agents](https://awesome-video-skills.github.io/agents/) · [how the launch film was made](https://awesome-video-skills.github.io/examples/launch-video/) · [turn a CSV into a video](https://awesome-video-skills.github.io/examples/csv-to-video/) · [same prompt, with and without the skill](https://awesome-video-skills.github.io/examples/sky-pinball/) · [compared with HyperFrames and Remotion](https://awesome-video-skills.github.io/compare/)
 
 ## Make a video with Claude
 
@@ -56,7 +68,7 @@ This is one skill that you install, not a list of links. Guides: [install](https
 
 > Cut `interview.mov` to the part from 0:40 to 1:25, make it vertical and warm it up a bit.
 
-## Films
+## Videos made with Claude Code
 
 <!-- films -->
 <table>
@@ -87,18 +99,18 @@ See for yourself. Same model, same computer, same prompt: *"make me a 20-ish sec
 
 Claude can already make a good video by itself, and this is one run of each, not a benchmark. What the skill adds is a point of view, and a process that you can repeat, edit and check.
 
-## What Claude can do with it
+## Video skills your agent gets
 
-| | |
+| Skill | What it can do |
 |---|---|
-| **Motion design** | Shape morphs, motion paths, masks, springs, type that changes width, 3D, shutter motion blur |
-| **Launch films** | Working interface, a pointer that clicks, a camera that follows it, and type that stands behind a mountain |
+| **Motion graphics** | Shape morphs, motion paths, masks, springs, type that changes width, 3D, shutter motion blur |
+| **Launch videos** | Working interface, a pointer that clicks, a camera that follows it, and type that stands behind a mountain |
 | **Camera** | Pushes, pans, and parallax over as many layers as you like |
 | **Your product** | Captures real screens, colours, type and wording from a site or a local app |
 | **Talking videos** | Transcribes on your computer, proposes which pauses, fillers and false starts to cut, then captions the result with measured word times |
-| **Editing** | Real footage with exact frames, speed ramps, reframing, J and L cuts |
+| **Video editing** | Real footage with exact frames, speed ramps, reframing, J and L cuts |
 | **Colour** | Lift, gamma and gain, film grain, photographs recoloured from noon to night |
-| **Voice** | Natural narration that runs on your computer, with estimated word timings for captions |
+| **Voiceover** | Natural narration that runs on your computer, with estimated word timings for captions |
 | **Sound** | Music and effects made from the timeline, ducked under the voice, mixed to -14 LUFS |
 | **Formats** | Wide, vertical and square, up to 4K |
 
@@ -158,9 +170,17 @@ examples/               full source of the films on this page
 
 </details>
 
-## Questions
+## Questions about video skills
+
+**What is a video skill?** A folder of instructions and scripts that an agent such as Claude Code or Codex loads when you ask for a video. This one holds the method, the timeline engine, the renderer, the sound tools and the checker.
 
 **Can Claude make videos?** Yes, by writing them as code. With this skill, Claude Code plans the film, draws it as a web page, renders every frame, adds voice, music and effects, and saves an MP4.
+
+**Can Claude edit videos?** Yes. It can trim, reframe, grade and caption your footage, and cut the pauses and mistakes from a video of someone talking.
+
+**Is there a video skill for Codex?** Yes, this one. Add `-a codex` to the install command, then ask Codex for a video.
+
+**Does it work in the Claude app?** Use it in a coding agent instead. It needs Node, ffmpeg and a browser on your computer, and we have not tested it in the Claude chat app.
 
 **Is this for watching videos or making them?** Making them. It can also cut, reframe, grade and caption footage that you already have.
 
